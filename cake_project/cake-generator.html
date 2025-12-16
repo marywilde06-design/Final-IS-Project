@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cake Flavor Generator</title>
+
+    <style>
+        body {
+            font-family: "Georgia", serif;
+            background-color: #fff6f2;
+            color: #4b3b3b;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 40px;
+            background-color: #ffffff;
+            border: 2px solid #e8cfc2;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        h1 {
+            font-family: "Playfair Display", serif;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.1em;
+        }
+
+        select, button {
+            font-size: 1em;
+            padding: 10px 15px;
+            margin: 15px 5px;
+            border-radius: 8px;
+            border: 1px solid #cfae9f;
+        }
+
+        button {
+            background-color: #cfae9f;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #b89586;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            border-top: 2px dashed #e8cfc2;
+            text-align: left;
+        }
+
+        .result h2 {
+            color: #6b4f4f;
+        }
+
+        ul {
+            margin-left: 20px;
+        }
+
+        .back-link {
+            margin-top: 40px;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Cake Flavor & Recipe Generator</h1>
+    <p>Create a custom cake flavor and a simple recipe outline for inspiration.</p>
+
+    <label for="cakeType">Choose a cake style:</label>
+    <br>
+    <select id="cakeType">
+        <option value="Layer Cake">Layer Cake</option>
+        <option value="Bundt Cake">Bundt Cake</option>
+        <option value="Cupcakes">Cupcakes</option>
+        <option value="Sheet Cake">Sheet Cake</option>
+    </select>
+
+    <br>
+
+    <button onclick="generateCake()">Generate Cake Idea</button>
+
+    <div class="result" id="output"></div>
+
+    <a class="back-link" href="scratchpage.html">← Back to Scratch Page</a>
+</div>
+
+<script>
+    const cakeFlavors = [
+        "Vanilla Bean",
+        "Chocolate",
+        "Lemon",
+        "Almond",
+        "Spice",
+        "Coconut",
+        "Red Velvet"
+    ];
+
+    const fillings = [
+        "Raspberry Compote",
+        "Chocolate Ganache",
+        "Lemon Curd",
+        "Salted Caramel",
+        "Cream Cheese Filling",
+        "Strawberry Jam"
+    ];
+
+    const frostings = [
+        "Vanilla Buttercream",
+        "Cream Cheese Frosting",
+        "Chocolate Buttercream",
+        "Whipped Cream Frosting",
+        "Swiss Meringue Buttercream"
+    ];
+
+    const decorations = [
+        "Fresh berries",
+        "Edible flowers",
+        "Gold leaf accents",
+        "Textured buttercream",
+        "Chocolate shavings",
+        "Citrus zest"
+    ];
+
+    function randomItem(array) {
+        return array[Math.floor(Math.random() * array.length)];
+    }
+
+    function generateCake() {
+        const cakeType = document.getElementById("cakeType").value;
+
+        const flavor = randomItem(cakeFlavors);
+        const filling = randomItem(fillings);
+        const frosting = randomItem(frostings);
+        const decor = randomItem(decorations);
+
+        document.getElementById("output").innerHTML = `
+            <h2>${flavor} ${cakeType}</h2>
+            <p><strong>Filling:</strong> ${filling}</p>
+            <p><strong>Frosting:</strong> ${frosting}</p>
+            <p><strong>Decoration:</strong> ${decor}</p>
+
+            <h3>Simple Recipe Outline</h3>
+            <ul>
+                <li>Prepare ${flavor.toLowerCase()} cake batter and bake according to pan size.</li>
+                <li>Allow cake layers to cool completely.</li>
+                <li>Fill with ${filling.toLowerCase()} between layers.</li>
+                <li>Frost with ${frosting.toLowerCase()}.</li>
+                <li>Finish with ${decor.toLowerCase()} for decoration.</li>
+            </ul>
+        `;
+    }
+</script>
+
+</body>
+</html>
